@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuestionario: Josué cruza el río Jordán</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#eef6ff;margin:0;color:#17365d}.wrap{max-width:760px;margin:auto;padding:24px}h1{text-align:center}.card{background:white;border-radius:18px;padding:22px;box-shadow:0 4px 20px #0002}.q{font-size:1.35rem;font-weight:700}button{display:block;width:100%;margin:12px 0;padding:16px;border:2px solid #7db3e8;border-radius:14px;background:#f7fbff;font-size:1.1rem;cursor:pointer}button:hover{background:#e3f0ff}.ok{background:#dff5df!important;border-color:#39a353}.bad{background:#ffe1e1!important;border-color:#d9534f}#msg{font-weight:700;min-height:28px}#score{text-align:center;font-weight:700}.verse{text-align:center;margin-top:18px}</style></head>
+<body><div class="wrap"><h1>🌊 Josué cruza el río Jordán</h1><p id="score"></p><div class="card"><p class="q" id="q"></p><div id="opts"></div><p id="msg"></p><button id="next" style="display:none">Siguiente ➜</button></div>
+<p class="verse">“Sé fuerte y valiente… el Señor tu Dios estará contigo dondequiera que vayas.”<br><b>Josué 1:9</b></p></div>
+<script>
+const qs=[
+["¿Quién guio al pueblo después de Moisés?",["José","Josué","Jonás"],1],
+["¿Qué río tenían que cruzar?",["Río Nilo","Río Jordán","Mar Rojo"],1],
+["¿Qué llevaban los sacerdotes?",["El arca del pacto","Una barca","Una tienda"],0],
+["¿Qué pasó cuando los sacerdotes pusieron los pies en el agua?",["El agua se detuvo","Empezó a llover","El río creció más"],0],
+["¿Cómo cruzó el pueblo?",["Nadando","En barcas","En seco"],2],
+["¿Cuántas piedras pusieron para recordar el milagro?",["7","10","12"],2],
+["¿Qué le dijo Dios a Josué?",["Sé fuerte y valiente","Quédate dormido","Corre y escóndete"],0],
+["Completa: “El Señor tu Dios estará contigo…”",["solo en la iglesia","dondequiera que vayas","solo de día"],1]];
+let i=0,score=0,locked=false;
+const q=document.getElementById('q'),opts=document.getElementById('opts'),msg=document.getElementById('msg'),next=document.getElementById('next'),scoreEl=document.getElementById('score');
+function show(){locked=false;msg.textContent='';next.style.display='none';scoreEl.textContent=`Pregunta ${i+1} de ${qs.length} · Puntos: ${score}`;q.textContent=qs[i][0];opts.innerHTML='';qs[i][1].forEach((o,j)=>{let b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(locked)return;locked=true;if(j===qs[i][2]){score++;b.className='ok';msg.textContent='¡Correcto! 🎉 Jesús va conmigo.'}else{b.className='bad';opts.children[qs[i][2]].className='ok';msg.textContent='Casi. La respuesta correcta está en verde.'}scoreEl.textContent=`Pregunta ${i+1} de ${qs.length} · Puntos: ${score}`;next.textContent=i===qs.length-1?'Ver resultado 🏆':'Siguiente ➜';next.style.display='block'};opts.appendChild(b)})}
+next.onclick=()=>{i++;if(i<qs.length)show();else{q.textContent=`¡Terminaste! Tu puntaje: ${score} de ${qs.length}`;opts.innerHTML='';msg.textContent=score===qs.length?'¡Excelente! Conocés muy bien la historia. 🌟':'¡Buen trabajo! Podés intentarlo otra vez.';next.textContent='Jugar otra vez 🔄';next.style.display='block';next.onclick=()=>location.reload()}};
+show();
+</script></body></html>
